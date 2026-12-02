@@ -119,6 +119,22 @@ definitions:
                     $ref: '#/definitions/model.CanceledOrder'
                 type: array
         type: object
+    model.ApiClosedTrades:
+        properties:
+            success:
+                example: true
+                type: boolean
+            count:
+                example: 1
+                type: integer
+            nextURI:
+                example: /trades/closed?uuid=b1517997-5107-42cf-8289-84f303ad50f2
+                type: string
+            data:
+                items:
+                    $ref: '#/definitions/model.ClosedTrade'
+                type: array
+        type: object
     model.ApiCommission:
         properties:
             department_id:
@@ -291,6 +307,19 @@ definitions:
             data:
                 items:
                     $ref: '#/definitions/model.ApiExecution'
+                type: array
+        type: object
+    model.ApiHighLows:
+        properties:
+            success:
+                example: true
+                type: boolean
+            count:
+                example: 1
+                type: integer
+            data:
+                items:
+                    $ref: '#/definitions/model.HighLow'
                 type: array
         type: object
     model.ApiInstrument:
@@ -782,16 +811,18 @@ definitions:
                     $ref: '#/definitions/model.ApiOpenTrade'
                 type: array
         type: object
-    model.ApiResponse:
+    model.ApiShifts:
         properties:
             success:
+                example: true
                 type: boolean
             count:
                 example: 1
                 type: integer
-            data: {}
-            nextURI:
-                type: string
+            data:
+                items:
+                    $ref: '#/definitions/model.Shift'
+                type: array
         type: object
     model.ApiSwap:
         properties:
@@ -825,6 +856,22 @@ definitions:
             data:
                 items:
                     $ref: '#/definitions/model.ApiSwap'
+                type: array
+        type: object
+    model.ApiTransactions:
+        properties:
+            success:
+                example: true
+                type: boolean
+            count:
+                example: 1
+                type: integer
+            nextURI:
+                example: /transactions?uuid=b1517997-5107-42cf-8289-84f303ad50f2
+                type: string
+            data:
+                items:
+                    $ref: '#/definitions/model.Transaction'
                 type: array
         type: object
     model.ApiUser:
@@ -902,6 +949,81 @@ definitions:
             rejected:
                 example: true
                 type: boolean
+        type: object
+    model.ClosedTrade:
+        properties:
+            tradeId:
+                example: 10124
+                type: integer
+            ticketId:
+                example: 10125
+                type: integer
+            parentTicketId:
+                example: 101
+                type: integer
+            accountId:
+                example: 101
+                type: integer
+            pairId:
+                example: 1
+                type: integer
+            instrument_id:
+                example: 1
+                type: integer
+            instrument_name:
+                example: EURUSD
+                type: string
+            lotSize:
+                example: 100000
+                type: number
+            amount:
+                example: 10.01
+                type: number
+            side:
+                example: S
+                type: string
+            openPrice:
+                example: 1.2101
+                type: number
+            closePrice:
+                example: 1.2102
+                type: number
+            commission:
+                example: 1.2101
+                type: number
+            interest:
+                example: 1.2101
+                type: number
+            openTime:
+                example: "2025-01-03T06:05:52Z"
+                type: string
+            closeTime:
+                example: "2025-01-03T06:05:52Z"
+                type: string
+            pl:
+                example: 124
+                type: number
+            commentary:
+                example: closed by trader
+                type: string
+            plUSD:
+                example: 124
+                type: number
+            close_commission:
+                example: 1.2101
+                type: number
+            pip_value:
+                example: 10
+                type: number
+            close_order_type:
+                example: MARKET
+                type: string
+            open_charge:
+                example: 101
+                type: number
+            close_charge:
+                example: 101
+                type: number
         type: object
     model.CreateInstrument:
         properties:
@@ -984,6 +1106,18 @@ definitions:
                 example: 550e8400-e29b-41d4-a716-446655440000
                 type: string
         type: object
+    model.HighLow:
+        properties:
+            instrument_id:
+                example: 1
+                type: integer
+            high_ask:
+                example: 1.2102
+                type: number
+            low_bid:
+                example: 1.2101
+                type: number
+        type: object
     model.JsonTicker:
         properties:
             m:
@@ -992,6 +1126,21 @@ definitions:
                 items:
                     $ref: '#/definitions/model.Ticker'
                 type: array
+        type: object
+    model.Shift:
+        properties:
+            instrument_id:
+                example: 1
+                type: integer
+            bid:
+                example: 0.01
+                type: number
+            ask:
+                example: 0.01
+                type: number
+            distance:
+                example: 0.01
+                type: number
         type: object
     model.StpOrder:
         properties:
@@ -1063,6 +1212,51 @@ definitions:
             refresh:
                 example: eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTYyMTA5NjIsImlhdCI6MTc1MzYxODk2MiwiaXNzIjoiQUNUQVBJIiwicGxhdGZvcm0iOiJ0ZngwMyIsInJvbGUiOiJUUkFERVIiLCJ0eXBlIjoicmVmcmVzaCIsInVzZXIiOjIyMn0.rqaJV_BApFTwr80xq3_Qna6rTLkP05Y74CdVbryeQUbJRLvioS4K0afzxUwthtjWCtLxp_CvftKSz5fc9NbRAQ
                 type: string
+        type: object
+    model.Transaction:
+        properties:
+            transactionId:
+                example: 101
+                type: integer
+            accountId:
+                example: 101
+                type: integer
+            traderId:
+                example: 101
+                type: integer
+            officeId:
+                example: 1
+                type: integer
+            tradeId:
+                example: 10124
+                type: integer
+            transactionType:
+                example: PROFIT_LOSS
+                type: string
+            commentary:
+                example: trade closed
+                type: string
+            transactionDate:
+                example: "2025-01-03T06:05:52Z"
+                type: string
+            balance:
+                example: 1023
+                type: number
+            balanceChange:
+                example: 124
+                type: number
+            profitLoss:
+                example: 124
+                type: number
+            usedMargin:
+                example: 100
+                type: number
+            balanceUSD:
+                example: 1023
+                type: number
+            balanceChangeUSD:
+                example: 124
+                type: number
         type: object
     model.UpdateCommission:
         properties:
@@ -1637,7 +1831,7 @@ paths:
                 "200":
                     description: OK
                     schema:
-                        $ref: '#/definitions/model.ApiResponse'
+                        $ref: '#/definitions/model.ApiHighLows'
                 "401":
                     description: Unauthorized
                     schema:
@@ -1929,7 +2123,7 @@ paths:
                 "200":
                     description: OK
                     schema:
-                        $ref: '#/definitions/model.ApiResponse'
+                        $ref: '#/definitions/model.ApiShifts'
                 "401":
                     description: Unauthorized
                     schema:
@@ -2004,13 +2198,17 @@ paths:
                   in: query
                   name: till
                   type: string
+                - description: request UUID
+                  in: query
+                  name: uuid
+                  type: string
             produces:
                 - application/json
             responses:
                 "200":
                     description: OK
                     schema:
-                        $ref: '#/definitions/model.ApiResponse'
+                        $ref: '#/definitions/model.ApiClosedTrades'
                 "401":
                     description: Unauthorized
                     schema:
@@ -2100,13 +2298,17 @@ paths:
                   in: query
                   name: limit
                   type: integer
+                - description: request UUID
+                  in: query
+                  name: uuid
+                  type: string
             produces:
                 - application/json
             responses:
                 "200":
                     description: OK
                     schema:
-                        $ref: '#/definitions/model.ApiResponse'
+                        $ref: '#/definitions/model.ApiTransactions'
                 "401":
                     description: Unauthorized
                     schema:
