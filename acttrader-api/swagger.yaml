@@ -1781,6 +1781,125 @@ paths:
                 - ApiKeyAuth: []
             tags:
                 - administration
+    /admin/departments:
+        get:
+            description: Get Departments (only for administrators)
+            produces:
+                - application/json
+            responses:
+                "200":
+                    description: OK
+                    schema:
+                        $ref: '#/definitions/model.ApiDepartments'
+                "401":
+                    description: Unauthorized
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "403":
+                    description: Forbidden
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+            security:
+                - ApiKeyAuth: []
+            tags:
+                - administration
+    /admin/instrument:
+        post:
+            consumes:
+                - application/json
+            description: Create instrument (only for administrators)
+            parameters:
+                - description: instrument data JSON
+                  in: body
+                  name: instrument
+                  required: true
+                  schema:
+                    $ref: '#/definitions/model.CreateInstrument'
+            produces:
+                - application/json
+            responses:
+                "200":
+                    description: OK
+                    schema:
+                        $ref: '#/definitions/model.CreateInstrumentResponse'
+                "400":
+                    description: Bad Request
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "401":
+                    description: Unauthorized
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "403":
+                    description: Forbidden
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+            security:
+                - ApiKeyAuth: []
+            tags:
+                - administration
+    /admin/instrument/{id}:
+        put:
+            consumes:
+                - application/json
+            description: Update instrument (only for administrators)
+            parameters:
+                - description: Instrument Id
+                  in: path
+                  name: id
+                  required: true
+                  type: integer
+                - description: Instrument data JSON
+                  in: body
+                  name: instrument
+                  required: true
+                  schema:
+                    $ref: '#/definitions/model.UpdateInstrument'
+            produces:
+                - application/json
+            responses:
+                "200":
+                    description: OK
+                    schema:
+                        $ref: '#/definitions/model.UpdateResponse'
+                "400":
+                    description: Bad Request
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "401":
+                    description: Unauthorized
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "403":
+                    description: Forbidden
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+            security:
+                - ApiKeyAuth: []
+            tags:
+                - administration
+    /admin/instrument_groups:
+        get:
+            description: Get Instrument Groups (only for administrators)
+            produces:
+                - application/json
+            responses:
+                "200":
+                    description: OK
+                    schema:
+                        $ref: '#/definitions/model.ApiInstrumentGroups'
+                "401":
+                    description: Unauthorized
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "403":
+                    description: Forbidden
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+            security:
+                - ApiKeyAuth: []
+            tags:
+                - administration
     /currencies:
         get:
             description: Get Currencies
@@ -1799,24 +1918,6 @@ paths:
                 - ApiKeyAuth: []
             tags:
                 - market
-    /departments:
-        get:
-            description: Get Departments (only for administrators)
-            produces:
-                - application/json
-            responses:
-                "200":
-                    description: OK
-                    schema:
-                        $ref: '#/definitions/model.ApiDepartments'
-                "401":
-                    description: Unauthorized
-                    schema:
-                        $ref: '#/definitions/model.ErrorJson'
-            security:
-                - ApiKeyAuth: []
-            tags:
-                - administration
     /highlow:
         get:
             description: Get High Low values
@@ -1840,79 +1941,6 @@ paths:
                 - ApiKeyAuth: []
             tags:
                 - market
-    /instrument:
-        post:
-            consumes:
-                - application/json
-            description: Create instrument (only for administrators)
-            parameters:
-                - description: instrument data JSON
-                  in: body
-                  name: execution
-                  required: true
-                  schema:
-                    $ref: '#/definitions/model.CreateInstrument'
-            produces:
-                - application/json
-            responses:
-                "200":
-                    description: OK
-                    schema:
-                        $ref: '#/definitions/model.CreateInstrumentResponse'
-                "400":
-                    description: Bad Request
-                    schema:
-                        $ref: '#/definitions/model.ErrorJson'
-            tags:
-                - administration
-    /instrument/{id}:
-        put:
-            consumes:
-                - application/json
-            description: Create instrument (only for administrators)
-            parameters:
-                - description: Instrument Id
-                  in: path
-                  name: id
-                  required: true
-                  type: integer
-                - description: Execution data JSON
-                  in: body
-                  name: execution
-                  required: true
-                  schema:
-                    $ref: '#/definitions/model.UpdateInstrument'
-            produces:
-                - application/json
-            responses:
-                "200":
-                    description: OK
-                    schema:
-                        $ref: '#/definitions/model.UpdateResponse'
-                "400":
-                    description: Bad Request
-                    schema:
-                        $ref: '#/definitions/model.ErrorJson'
-            tags:
-                - administration
-    /instrument_groups:
-        get:
-            description: Get Instrument Groups (only for administrators)
-            produces:
-                - application/json
-            responses:
-                "200":
-                    description: OK
-                    schema:
-                        $ref: '#/definitions/model.ApiInstrumentGroups'
-                "401":
-                    description: Unauthorized
-                    schema:
-                        $ref: '#/definitions/model.ErrorJson'
-            security:
-                - ApiKeyAuth: []
-            tags:
-                - administration
     /instruments:
         get:
             description: Get Instruments
