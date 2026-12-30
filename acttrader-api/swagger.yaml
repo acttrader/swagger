@@ -98,6 +98,9 @@ definitions:
             count:
                 example: 1
                 type: integer
+            total:
+                example: 100
+                type: integer
             next_uri:
                 example: /accounts?uuid=b1517997-5107-42cf-8289-84f303ad50f2
                 type: string
@@ -164,6 +167,9 @@ definitions:
             count:
                 example: 1
                 type: integer
+            total:
+                example: 100
+                type: integer
             data:
                 items:
                     $ref: '#/definitions/model.ApiCommission'
@@ -216,6 +222,9 @@ definitions:
                 type: boolean
             count:
                 example: 1
+                type: integer
+            total:
+                example: 100
                 type: integer
             data:
                 items:
@@ -581,6 +590,9 @@ definitions:
             count:
                 example: 1
                 type: integer
+            total:
+                example: 100
+                type: integer
             next_uri:
                 example: /instruments?uuid=b1517997-5107-42cf-8289-84f303ad50f2
                 type: string
@@ -655,6 +667,9 @@ definitions:
             count:
                 example: 1
                 type: integer
+            total:
+                example: 100
+                type: integer
             data:
                 items:
                     $ref: '#/definitions/model.ApiMarginRequirement'
@@ -715,6 +730,45 @@ definitions:
             pl_lot_crncy:
                 example: 124
                 type: number
+        type: object
+    model.ApiOpenOrder:
+        properties:
+            order_id:
+                example: 10124
+                type: integer
+            account_id:
+                example: 101
+                type: integer
+            instrument_id:
+                example: 1
+                type: integer
+            instrument_name:
+                example: EURUSD
+                type: string
+            type:
+                example: E
+                type: string
+            sell_buy:
+                example: B
+                type: string
+            amount:
+                example: 10000
+                type: number
+            price:
+                example: 1.2101
+                type: number
+            trail:
+                example: 0.0015
+                type: number
+            to_close:
+                example: 10123
+                type: integer
+            open_dt:
+                example: "2025-01-03T06:00:00Z"
+                type: string
+            triggered_dt:
+                example: "2025-01-03T06:05:52Z"
+                type: string
         type: object
     model.ApiOpenTrade:
         properties:
@@ -787,6 +841,9 @@ definitions:
             open_charge:
                 example: 101
                 type: number
+            open_gst:
+                example: 0.18
+                type: number
             primary_trade_id:
                 example: 101
                 type: integer
@@ -800,11 +857,32 @@ definitions:
                 example: b1517997-5107-42cf-8289-84f303ad50f2
                 type: string
         type: object
+    model.ApiOpenedOrders:
+        properties:
+            success:
+                example: true
+                type: boolean
+            count:
+                example: 1
+                type: integer
+            total:
+                example: 100
+                type: integer
+            data:
+                items:
+                    $ref: '#/definitions/model.ApiOpenOrder'
+                type: array
+        type: object
     model.ApiOpenedTrades:
         properties:
             success:
+                example: true
                 type: boolean
             count:
+                example: 1
+                type: integer
+            total:
+                example: 100
                 type: integer
             data:
                 items:
@@ -852,6 +930,9 @@ definitions:
                 type: boolean
             count:
                 example: 1
+                type: integer
+            total:
+                example: 100
                 type: integer
             data:
                 items:
@@ -914,6 +995,9 @@ definitions:
                 type: boolean
             count:
                 example: 1
+                type: integer
+            total:
+                example: 100
                 type: integer
             next_uri:
                 example: /users?uuid=b1517997-5107-42cf-8289-84f303ad50f2
@@ -1023,6 +1107,18 @@ definitions:
                 type: number
             close_charge:
                 example: 101
+                type: number
+            open_gst:
+                example: 0.18
+                type: number
+            close_gst:
+                example: 0.18
+                type: number
+            stop_rate:
+                example: 1.2001
+                type: number
+            limit_rate:
+                example: 1.2201
                 type: number
         type: object
     model.CreateInstrument:
@@ -1418,6 +1514,10 @@ paths:
                   in: query
                   name: limit
                   type: integer
+                - description: Offset
+                  in: query
+                  name: offset
+                  type: integer
             produces:
                 - application/json
             responses:
@@ -1435,7 +1535,7 @@ paths:
                 - user
     /admin/department/commissions:
         get:
-            description: Get raw commissions for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Empty result is an empty array.
+            description: Get raw commissions for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Unknown department_id or instrument_id returns 400. Empty result is an empty array.
             parameters:
                 - description: Department ID (at least one of department_id or instrument_id is required)
                   in: query
@@ -1522,7 +1622,7 @@ paths:
                 - administration
     /admin/department/margin:
         get:
-            description: Get raw margin requirements for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Empty result is an empty array.
+            description: Get raw margin requirements for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Unknown department_id or instrument_id returns 400. Empty result is an empty array.
             parameters:
                 - description: Department ID (at least one of department_id or instrument_id is required)
                   in: query
@@ -1609,7 +1709,7 @@ paths:
                 - administration
     /admin/department/shifts:
         get:
-            description: Get raw shifts for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Empty result is an empty array.
+            description: Get raw shifts for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Unknown department_id or instrument_id returns 400. Empty result is an empty array.
             parameters:
                 - description: Department ID (at least one of department_id or instrument_id is required)
                   in: query
@@ -1696,7 +1796,7 @@ paths:
                 - administration
     /admin/department/swaps:
         get:
-            description: Get raw swaps for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Empty result is an empty array.
+            description: Get raw swaps for department instruments (only for administrators). At least one of department_id or instrument_id is required. Returns values set on each department itself; fields that are not set are null. Unknown department_id or instrument_id returns 400. Empty result is an empty array.
             parameters:
                 - description: Department ID (at least one of department_id or instrument_id is required)
                   in: query
@@ -1918,6 +2018,49 @@ paths:
                 - ApiKeyAuth: []
             tags:
                 - market
+    /dealer/orders/opened:
+        get:
+            description: Get all open orders (dealer only)
+            parameters:
+                - description: Account ID
+                  in: query
+                  name: account_id
+                  type: integer
+                - description: Trader ID
+                  in: query
+                  name: trader_id
+                  type: integer
+                - description: Limit
+                  in: query
+                  name: limit
+                  type: integer
+                - description: Offset
+                  in: query
+                  name: offset
+                  type: integer
+            produces:
+                - application/json
+            responses:
+                "200":
+                    description: OK
+                    schema:
+                        $ref: '#/definitions/model.ApiOpenedOrders'
+                "400":
+                    description: Bad Request
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "401":
+                    description: Unauthorized
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "403":
+                    description: Forbidden
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+            security:
+                - ApiKeyAuth: []
+            tags:
+                - orders
     /highlow:
         get:
             description: Get High Low values
@@ -2202,6 +2345,45 @@ paths:
                 - ApiKeyAuth: []
             tags:
                 - authentication
+    /trader/orders/opened:
+        get:
+            description: Get open orders of the current trader
+            parameters:
+                - description: Account ID
+                  in: query
+                  name: account_id
+                  type: integer
+                - description: Limit
+                  in: query
+                  name: limit
+                  type: integer
+                - description: Offset
+                  in: query
+                  name: offset
+                  type: integer
+            produces:
+                - application/json
+            responses:
+                "200":
+                    description: OK
+                    schema:
+                        $ref: '#/definitions/model.ApiOpenedOrders'
+                "400":
+                    description: Bad Request
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "401":
+                    description: Unauthorized
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+                "403":
+                    description: Forbidden
+                    schema:
+                        $ref: '#/definitions/model.ErrorJson'
+            security:
+                - ApiKeyAuth: []
+            tags:
+                - orders
     /trades/closed:
         get:
             description: Get closed trades
